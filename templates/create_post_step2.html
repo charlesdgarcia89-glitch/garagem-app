@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="step-indicator">
+    <div class="step active"></div>
+    <div class="step active"></div>
+    <div class="step"></div>
+</div>
+
+<h2>Select Background</h2>
+<p style="color: var(--text-muted); margin-bottom: 24px;">Choose a professional environment.</p>
+
+<div class="bg-grid">
+    <!-- Standard -->
+    <a href="{{ url_for('main.new_post_step3', image=image, background='blur') }}" class="bg-option">
+        <img src="{{ url_for('static', filename='uploads/' + image) }}"
+            style="filter: blur(5px); transform: scale(1.2);"> <!-- Mock preview -->
+        <div class="bg-label">Blur (Standard)</div>
+    </a>
+    <a href="{{ url_for('main.new_post_step3', image=image, background='black') }}" class="bg-option">
+        <div style="width: 100%; height: 100%; background: #000;"></div>
+        <div class="bg-label">Studio Black (Standard)</div>
+    </a>
+
+    <!-- Premium -->
+    <a href="{{ request.path }}?image={{image}}&bg_id=showroom"
+        onclick="event.preventDefault(); checkPremium('showroom')" class="bg-option">
+        <!-- Placeholder for showroom bg -->
+        <div style="width: 100%; height: 100%; background: linear-gradient(45deg, #222, #444);"></div>
+        <div class="bg-label">Showroom 💎</div>
+    </a>
+    <a href="{{ request.path }}?image={{image}}&bg_id=luxury" onclick="event.preventDefault(); checkPremium('luxury')"
+        class="bg-option">
+        <div style="width: 100%; height: 100%; background: linear-gradient(45deg, #111, #333);"></div>
+        <div class="bg-label">Luxury Garage 💎</div>
+    </a>
+</div>
+
+<script>
+    function checkPremium(bgId) {
+        // Simple check logic injected from server ideally, simple JS for now
+        const isPremium = {{ 'true' if current_user.plan_tier == 'premium' else 'false'
+    }};
+    if (isPremium) {
+        window.location.href = "{{ url_for('main.new_post_step3', image=image) }}&background=" + bgId;
+    } else {
+        if (confirm("This background requires the Premium Plan. Upgrade now?")) {
+            window.location.href = "{{ url_for('main.plans') }}";
+        }
+    }
+    }
+</script>
+{% endblock %}

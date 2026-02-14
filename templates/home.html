@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+    <div>
+        <h2 style="margin: 0;">{{ user.dealership_name or 'My Garage' }}</h2>
+        <span style="color: var(--text-muted); font-size: 14px;">{{ user.email }}</span>
+    </div>
+    {% if user.plan_tier == 'premium' %}
+    <span
+        style="background: rgba(0,242,234,0.1); color: var(--primary-color); padding: 4px 8px; border-radius: 4px; font-size: 12px; border: 1px solid var(--primary-color);">PREMIUM</span>
+    {% endif %}
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px;">
+    <a href="{{ url_for('main.new_post_step1') }}" class="btn btn-primary btn-icon">
+        <span style="font-size: 20px;">+</span> New Post
+    </a>
+</div>
+
+<h3>Recent Posts</h3>
+{% if user.posts %}
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+    {% for post in user.posts|reverse %}
+    <div class="card" style="padding: 0; overflow: hidden; margin: 0;">
+        <a href="{{ url_for('main.result', post_id=post.id) }}" style="display: block; text-decoration: none;">
+            <!-- In a real app we'd use thumbnails, here full image is small enough -->
+            <img src="{{ url_for('static', filename='uploads/' + post.image_filename) }}"
+                style="width: 100%; aspect-ratio: 1; object-fit: cover;">
+            <div style="padding: 10px;">
+                <strong style="color: var(--text-main); font-size: 14px; display: block;">{{ post.car_model }}</strong>
+                <span style="color: var(--text-muted); font-size: 12px;">{{ post.created_at.strftime('%d/%m') }}</span>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="glass-panel" style="padding: 32px; text-align: center;">
+    <p style="color: var(--text-muted);">No posts yet.</p>
+    <p>Start selling by creating your first AI post!</p>
+</div>
+{% endif %}
+{% endblock %}

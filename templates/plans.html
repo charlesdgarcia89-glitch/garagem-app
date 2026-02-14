@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 32px;">
+    <h1>Upgrade Your Garage</h1>
+    <p style="color: var(--text-muted);">Sell more cars with AI power</p>
+</div>
+
+<!-- Plan Free/Standard -->
+<div class="card"
+    style="border: 1px solid var(--glass-border); {{ 'border-color: var(--primary-color);' if current_user.plan_tier != 'premium' }}">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+        <div>
+            <h3>Starter Plan</h3>
+            <div style="font-size: 24px; font-weight: 700;">R$ 49.90<span
+                    style="font-size: 14px; font-weight: 400; color: var(--text-muted);">/mo</span></div>
+        </div>
+        {% if current_user.plan_tier != 'premium' %}
+        <span
+            style="background: rgba(0,242,234,0.1); color: var(--primary-color); padding: 4px 8px; border-radius: 4px; font-size: 12px;">CURRENT</span>
+        {% endif %}
+    </div>
+    <ul style="list-style: none; padding: 0; margin-bottom: 24px; color: var(--text-muted);">
+        <li style="margin-bottom: 8px;">✅ 5 Posts per month</li>
+        <li style="margin-bottom: 8px;">✅ Standard AI Captions</li>
+        <li style="margin-bottom: 8px;">✅ Basic Backgrounds (Blur/Black)</li>
+        <li style="margin-bottom: 8px;">❌ No Auto-Publishing</li>
+    </ul>
+    {% if current_user.plan_tier == 'premium' %}
+    <a href="{{ url_for('main.upgrade', plan_type='standard') }}" class="btn btn-secondary">Downgrade</a>
+    {% else %}
+    <button class="btn btn-secondary" disabled>Active</button>
+    {% endif %}
+</div>
+
+<!-- Plan Premium -->
+<div class="card"
+    style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,242,234,0.05)); {{ 'border: 2px solid var(--primary-color);' if current_user.plan_tier == 'premium' }}">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+        <div>
+            <h3
+                style="background: linear-gradient(to right, #00f2ea, #ff0055); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Premium Garage</h3>
+            <div style="font-size: 24px; font-weight: 700;">R$ 99.90<span
+                    style="font-size: 14px; font-weight: 400; color: var(--text-muted);">/mo</span></div>
+        </div>
+        {% if current_user.plan_tier == 'premium' %}
+        <span
+            style="background: rgba(0,242,234,0.1); color: var(--primary-color); padding: 4px 8px; border-radius: 4px; font-size: 12px;">ACTIVE</span>
+        {% endif %}
+    </div>
+    <ul style="list-style: none; padding: 0; margin-bottom: 24px; color: var(--text-main);">
+        <li style="margin-bottom: 8px;">🔥 <strong>Unlimited Posts</strong></li>
+        <li style="margin-bottom: 8px;">🔥 <strong>Premium AI</strong> (Persuasive Sales Text)</li>
+        <li style="margin-bottom: 8px;">🔥 <strong>All Backgrounds</strong> (Showroom, Luxury)</li>
+        <li style="margin-bottom: 8px;">🔥 Auto-Publish & Scheduling</li>
+    </ul>
+    {% if current_user.plan_tier != 'premium' %}
+    <a href="{{ url_for('main.upgrade', plan_type='premium') }}" class="btn btn-primary">Upgrade Now 💎</a>
+    {% else %}
+    <button class="btn btn-primary" disabled>Active Plan</button>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="instagram-preview">
+    <div style="padding: 12px; display: flex; align-items: center; border-bottom: 1px solid #333;">
+        <div style="width: 30px; height: 30px; background: #555; border-radius: 50%; margin-right: 10px;"></div>
+        <span style="font-weight: 600; font-size: 14px;">{{ current_user.dealership_name or 'my_dealership' }}</span>
+    </div>
+
+    <img src="{{ url_for('static', filename='uploads/' + post.image_filename) }}" class="ig-image">
+
+    <div class="ig-caption">
+        <p id="captionText" style="margin: 0;">{{ post.caption }}<br><br><span style="color: #3897f0;">{{ post.hashtags
+                }}</span></p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+    <button onclick="copyCaption()" class="btn btn-secondary btn-icon">
+        📋 Copy Caption
+    </button>
+
+    {% if current_user.plan_tier == 'premium' %}
+    <button class="btn btn-secondary btn-icon" style="opacity: 0.5; cursor: not-allowed;" title="Scheduling simulated">
+        📅 Schedule
+    </button>
+    {% endif %}
+</div>
+
+{% if current_user.plan_tier == 'premium' %}
+<!-- Auto Publish Simulation -->
+<a href="#" class="btn btn-primary btn-icon"
+    onclick="alert('Premium feature: Published to Instagram API!'); return false;">
+    📤 Auto Publish
+</a>
+{% else %}
+<!-- Manual Publish -->
+<a href="instagram://library?AssetPath=null" class="btn btn-primary btn-icon" onclick="openInstagram()">
+    📤 Open Instagram
+</a>
+<p style="font-size: 12px; text-align: center; color: var(--text-muted); margin-top: 8px;">
+    Image saved to gallery. Open Instagram to post.
+</p>
+{% endif %}
+
+<script>
+    function copyCaption() {
+        const text = document.getElementById('captionText').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Caption copied!');
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+        });
+    }
+
+    function openInstagram() {
+        // In web app, we can't directly open IG with an image unless using native share sheets.
+        // We simulate by trying to open the app protocol.
+        // A real PWA would use `navigator.share` if supported.
+        if (navigator.share) {
+            // This works on mobile for sharing files if constructed properly
+            alert("Preparing to share... If this fails, please open Instagram manually.");
+        } else {
+            window.location.href = "instagram://app";
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="step-indicator">
+    <div class="step active"></div>
+    <div class="step active"></div>
+    <div class="step active"></div>
+</div>
+
+<h2>Car Details</h2>
+<p style="color: var(--text-muted); margin-bottom: 24px;">Enter the details for the AI caption.</p>
+
+<form method="POST" action="{{ url_for('main.new_post_step3', image=image, background=background) }}">
+    <div class="form-group">
+        <label>Modelo do Carro</label>
+        <input type="text" name="model" required placeholder="e.g. VW Gol 1.6 MSI">
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+            <label>Ano</label>
+            <input type="text" name="year" placeholder="2020/2021">
+        </div>
+        <div class="form-group">
+            <label>(KM)</label>
+            <input type="text" name="km" placeholder="45.000 km">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Preço (Optional)</label>
+        <input type="text" name="price" placeholder="R$ 59.900">
+    </div>
+    <div class="form-group">
+        <label>WhatsApp (Optional)</label>
+        <input type="text" name="whatsapp" placeholder="(11) 99999-9999">
+    </div>
+
+    <div class="form-group">
+        <label>adicionais (Optional)</label>
+        <textarea name="notes" rows="3" placeholder="Automatic, Single owner, New tires..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-icon">
+        🤖 Generate Post with AI
+    </button>
+</form>
+{% endblock %}

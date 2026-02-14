@@ -1,0 +1,10 @@
+
+flask
+sqlalchemy
+flask-sqlalchemy
+flask-login
+werkzeug
+pillow
+openai
+python-dotenv
+requests

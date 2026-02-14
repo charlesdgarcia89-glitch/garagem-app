@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="step-indicator">
+    <div class="step active"></div>
+    <div class="step"></div>
+    <div class="step"></div>
+</div>
+
+<h2>Take a Photo</h2>
+<p style="color: var(--text-muted); margin-bottom: 24px;">Capture the car to start editing.</p>
+
+<form method="POST" enctype="multipart/form-data" id="uploadForm">
+    <div class="glass-panel"
+        style="border: 2px dashed var(--glass-border); padding: 40px; text-align: center; cursor: pointer; margin-bottom: 24px;"
+        onclick="document.getElementById('fileInput').click()">
+        <div style="font-size: 40px; margin-bottom: 16px;">📷</div>
+        <p>Tap to Open Camera</p>
+        <span style="font-size: 12px; color: var(--text-muted);">or upload from gallery</span>
+    </div>
+    <!-- accept="image/*" capture="environment" forces rear camera on mobile usually -->
+    <input type="file" name="file" id="fileInput" accept="image/*" capture="environment" style="display: none;"
+        onchange="document.getElementById('uploadForm').submit()">
+</form>
+
+<div style="text-align: center; margin-top: 40px;">
+    <p style="font-size: 12px; color: var(--text-muted);">Tips for best results:</p>
+    <ul style="text-align: left; color: var(--text-muted); font-size: 12px; list-style: none; padding-left: 20px;">
+        <li>• Use good lighting</li>
+        <li>• Keep the car in the center</li>
+        <li>• Avoid other cars in background if possible</li>
+    </ul>
+</div>
+{% endblock %}

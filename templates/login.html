@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 40px;">
+    <h1>Welcome Back</h1>
+    <p style="color: var(--text-muted)">Log in to manage your dealership</p>
+</div>
+
+<form method="POST" action="{{ url_for('main.login') }}">
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="dealership@example.com">
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="••••••••">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+<div style="text-align: center; margin-top: 20px;">
+    <p style="color: var(--text-muted)">Don't have an account?</p>
+    <a href="{{ url_for('main.register') }}"
+        style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Create Dealership Account</a>
+</div>
+{% endblock %}

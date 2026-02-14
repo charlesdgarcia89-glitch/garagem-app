@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSocial AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      .flash-messages {
+        padding: 10px;
+      }
+      .alert {
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+      .alert-error { background: rgba(255, 0, 85, 0.2); border: 1px solid var(--secondary-color); color: #fff; }
+      .alert-success { background: rgba(0, 242, 234, 0.2); border: 1px solid var(--primary-color); color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        {% block navbar %}
+        <nav class="navbar">
+            <a href="/" class="nav-brand">AutoSocial AI</a>
+            {% if current_user.is_authenticated %}
+            <div>
+                <a href="{{ url_for('main.plans') }}" style="color: var(--primary-color); margin-right: 15px; text-decoration: none;">
+                    {% if current_user.plan_tier == 'premium' %}💎{% else %}Free{% endif %}
+                </a>
+                <a href="{{ url_for('main.logout') }}" style="color: var(--text-muted); text-decoration: none;">Logout</a>
+            </div>
+            {% endif %}
+        </nav>
+        {% endblock %}
+
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>
